@@ -1,0 +1,36 @@
+  :root{--night:#07103a;--plum:#2a1259;--gold:#ffd66b;--red:#d9243f;--pine:#0f7a53;--snow:#f4f8ff}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(var(--night),var(--plum) 70%,#57307a);font-family:'Mountains of Christmas',Georgia,serif;color:var(--snow)}
+  canvas{position:fixed;inset:0;width:100%;height:100%}
+  .aurora{position:fixed;inset:-20% -30% 45%;background:linear-gradient(100deg,transparent 20%,#2dffb255,#7a5cff55,#2dd6ff44,transparent 80%);filter:blur(50px);animation:aurora 9s ease-in-out infinite alternate}
+  @keyframes aurora{to{transform:translateX(18%) skewX(-18deg) scaleY(1.3)}}
+  h1{position:relative;text-align:center;font-size:clamp(2rem,7vw,4.5rem);padding:3vh 12px 0;color:var(--gold);animation:glow 2s ease-in-out infinite alternate}
+  h1 span{display:inline-block;animation:wave 1.6s ease-in-out infinite}
+  h1 .word{animation:none;white-space:nowrap}
+  @keyframes wave{50%{transform:translateY(-10px)}}
+  @keyframes glow{from{text-shadow:0 0 8px #ffb300}to{text-shadow:0 0 18px #ffd66b,0 0 45px #ff7a00}}
+  .sleigh{position:fixed;top:22%;left:0;font-size:2.4rem;white-space:nowrap;animation:fly 13s linear infinite}
+  @keyframes fly{0%{transform:translate(110vw,0)}50%{transform:translate(45vw,-50px)}100%{transform:translate(-260px,10px)}}
+  .hill{position:fixed;bottom:-12vh;left:-10%;width:120%;height:28vh;border-radius:50% 50% 0 0;background:linear-gradient(#fff,#b9c8f0)}
+  .tree{position:fixed;bottom:12vh;width:min(30vw,220px);transform-origin:bottom;animation:sway 4s ease-in-out infinite alternate}
+  .tree.l{left:3%}.tree.r{right:3%;animation-delay:-2s}
+  @keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+  .tree circle{animation:blink 1s infinite alternate}
+  .tree circle:nth-of-type(2n){animation-delay:-.5s}
+  @keyframes blink{from{opacity:.25}to{opacity:1}}
+  .gift{position:fixed;left:50%;bottom:9vh;translate:-50% 0;width:170px;height:170px;background:none;border:0;cursor:pointer;animation:bounce 1.4s ease-in-out infinite;filter:drop-shadow(0 0 22px var(--gold))}
+  .box,.lid{position:absolute;left:15px;width:140px;background:linear-gradient(90deg,var(--red) 40%,var(--gold) 40% 60%,var(--red) 60%)}
+  .box{bottom:0;height:105px;border-radius:0 0 10px 10px}
+  .lid{left:5px;width:160px;height:34px;bottom:102px;border-radius:8px;box-shadow:0 4px 6px #0005;transition:.6s}
+  .bow{position:absolute;left:50%;top:-30px;translate:-50% 0;font-size:2.6rem}
+  .open .lid{transform:translate(50px,-90px) rotate(35deg)}
+  @keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-18px) rotate(-5deg)}65%{transform:translateY(-4px) rotate(5deg)}}
+  .gift:focus-visible{outline:3px dashed var(--snow)}
+  .hint{position:fixed;bottom:2vh;width:100%;text-align:center;color:var(--plum);font-size:1.4rem;animation:wave 1.4s infinite}
+  dialog{margin:auto;width:min(92vw,520px);padding:24px;border:4px solid var(--gold);border-radius:20px;background:linear-gradient(160deg,#8f102a,#3b0b45);color:var(--snow);text-align:center;box-shadow:0 0 60px #ffd66b88}
+  dialog[open]{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+  dialog::backdrop{background:#02061a99}
+  @keyframes pop{from{transform:scale(0) rotate(-20deg)}}
+  dialog h2{font-size:2rem;color:var(--gold);animation:glow 1.5s infinite alternate}
+  #msg{max-height:45vh;overflow-y:auto;overflow-wrap:anywhere;margin:16px 0;font:1.05rem/1.6 system-ui,sans-serif}
+  dialog button{font:700 1.3rem 'Mountains of Christmas',serif;padding:8px 26px;border:0;border-radius:30px;background:var(--gold);color:#3b0b45;cursor:pointer}
